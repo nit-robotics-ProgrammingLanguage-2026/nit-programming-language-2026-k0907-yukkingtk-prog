@@ -1,13 +1,52 @@
-gcc main.c -o main
-gcc ai.c -o ai
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
 
-for input in "level" "RaceCar" "Madam, I'm Adam" "12321" "hello" "A man, a plan, a canal: Panama" "12345" "!!!" "a"
-do
-    echo "入力: $input"
-    echo -n "main: "
-    echo "$input" | ./main
-    echo
-    echo -n "ai: "
-    echo "$input" | ./ai
-    echo
-done
+int is_palindrome(char str[]);
+
+int main(void)
+{
+    char str[102];
+
+    if (fgets(str, sizeof(str), stdin) != NULL)
+    {
+        str[strcspn(str, "\r\n")] = '\0';
+
+        if (is_palindrome(str))
+        {
+            printf("OK");
+        }
+        else
+        {
+            printf("NG");
+        }
+    }
+
+    return 0;
+}
+
+int is_palindrome(char str[])
+{
+    char cleaned[102];
+    int count = 0;
+    int i;
+
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        if (isalnum((unsigned char)str[i]))
+        {
+            cleaned[count] = tolower((unsigned char)str[i]);
+            count++;
+        }
+    }
+
+    for (i = 0; i < count / 2; i++)
+    {
+        if (cleaned[i] != cleaned[count - 1 - i])
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
